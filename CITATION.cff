@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+title: "Bangla Interview: Speaker diarization and bilingual drafts for qualitative research"
+message: "Please cite the software version used and report any model choices."
+type: software
+version: 1.0.0
+license: CC-BY-4.0
+repository-code: https://github.com/toukir86/bangla-interview
+authors:
+  - family-names: Noor
+    given-names: Syed Toukir Ahmed
+    orcid: https://orcid.org/0000-0001-5111-7055

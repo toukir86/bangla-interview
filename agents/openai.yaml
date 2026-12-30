@@ -1,0 +1,4 @@
+interface:
+  display_name: "Bangla Interview"
+  short_description: "Transcribe Bangla interviews and review translations"
+  default_prompt: "Use $bangla-interview to prepare a confidential bilingual interview draft."

@@ -1,0 +1,41 @@
+# Bangla Interview · বাংলা সাক্ষাৎকার
+
+**Research preview 1.0.0** · [Download skill ZIP](https://raw.githubusercontent.com/toukir86/bangla-interview/v1.0.0/bangla-interview.zip) · [Local setup](references/local.md) · [Field guide](references/field-guide.md)
+
+Prepare timestamped Bangla interview drafts, cluster recurring voices and review optional English translations. Built for qualitative researchers using Claude Code and Codex.
+
+> **Treat every row as unverified.** Tests with synthetic Bengali voices showed that Whisper can invent unrelated sentences or transliterate speech incorrectly. Review every turn against the original recording with a bilingual researcher. Avoid automated coding or quoting from unchecked drafts.
+
+## Fictional interview · illustrative review target
+
+| Voice | বাংলা | English |
+|---|---|---|
+| SPK01 | ছুটির দিনে কী করেন? | What do you do on your days off? |
+| SPK02 | কাগজের ফুল বানাই। | I make paper flowers. |
+| SPK01 | কার কাছে শিখেছেন? | Who taught you? |
+| SPK02 | আমার বড় বোন। | My older sister. |
+
+These are hand-written examples. No participant data is distributed. Labels apply within one recording. They cannot tell you who someone is. Gaps, unclear transitions or detected overlapping voices can produce UNKNOWN. Review missed speech and speaker switches manually.
+
+## Install for all projects
+
+Use the command for your assistant in a shell with Git. Choose a fresh destination.
+
+```sh
+git clone https://github.com/toukir86/bangla-interview.git ~/.agents/skills/bangla-interview
+git clone https://github.com/toukir86/bangla-interview.git ~/.claude/skills/bangla-interview
+```
+
+Start a fresh session. Use `$bangla-interview` in Codex or `/bangla-interview` in Claude Code. Text preparation uses Python 3.10+. For audio, install the dependencies and models in the [setup guide](references/local.md). The ZIP alone does not install a speech engine.
+
+## Private workflow
+
+Run the Python helper outside cloud chat for restricted data. Use project-approved local storage. Never put interviews, voice samples, notes, de-identification keys or CSV outputs in a repository or issue. Voice labels do not remove identifying details from speech. No recording is needed to run the tests.
+
+## Validation and contributions
+
+Run `python check.py` for offline checks on fictional speech boundaries, missing labels, translation safeguards, Bengali text, timestamps and ZIP integrity. These tests do not measure transcription accuracy. Report bugs using invented examples only. For package changes run `python check.py --build` and review the seven files in the ZIP.
+
+## Credits
+
+Developed by Syed Toukir Ahmed Noor. [CC BY 4.0](LICENSE.md). Independent project using [faster-whisper](https://github.com/SYSTRAN/faster-whisper) and [sherpa-onnx](https://github.com/k2-fsa/sherpa-onnx). External models and libraries retain their own licenses.
