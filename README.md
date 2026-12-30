@@ -40,6 +40,10 @@ Run the Python helper outside cloud chat for restricted data. Use project-approv
 
 Run `python check.py` for offline checks on fictional speech boundaries, missing labels, translation safeguards, Bengali text, timestamps and ZIP integrity. These tests do not measure transcription accuracy. Report bugs using invented examples only. For package changes run `python check.py --build` and review the seven files in the ZIP.
 
+## Citation
+
+Noor, S. T. A. (2026). *Bangla Interview: Speaker diarization and bilingual drafts for qualitative research* (Version 1.0.1) [Computer software]. Zenodo. [https://doi.org/10.5281/zenodo.25787518](https://doi.org/10.5281/zenodo.25787518)
+
 ## Credits
 
 Developed by Syed Toukir Ahmed Noor. [CC BY 4.0](LICENSE.md). Independent project using [faster-whisper](https://github.com/SYSTRAN/faster-whisper) and [sherpa-onnx](https://github.com/k2-fsa/sherpa-onnx). External models and libraries retain their own licenses.
