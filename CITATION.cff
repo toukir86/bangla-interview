@@ -3,6 +3,8 @@ title: "Bangla Interview: Speaker diarization and bilingual drafts for qualitati
 message: "Please cite the software version used and report any model choices."
 type: software
 version: 1.0.1
+doi: "10.5281/zenodo.25787518"
+date-released: 2026-12-30
 license: CC-BY-4.0
 repository-code: https://github.com/toukir86/bangla-interview
 authors:
