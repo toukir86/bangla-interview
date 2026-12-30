@@ -20,3 +20,5 @@ For approved, de-identified text, translate each turn into natural English by de
 For every turn check negation, hedging, reported speech, relationships, quantities, time, dialect and code-switching. Translate speech faithfully even if factually inaccurate. Put interpretive comments only in notes. Flag ambiguous wording and proposals for human review. Never claim audio verification from text alone. Keep machine drafts UNREVIEWED until a human confirms them.
 
 If asked for a shareable copy, replace direct and indirect identifiers consistently in both languages, including rare events and unusual combinations. Keep any re-identification key separate and private. Review quotes for recognizability. Report counts and unresolved issues without quoting confidential speech in chat. De-identification alone does not authorize publication.
+
+For speaker identification alone, use --timeline with --diarize or -Timeline on the configured Windows launcher. This skips speech recognition and translation. Validate the intervals by listening before assigning roles.

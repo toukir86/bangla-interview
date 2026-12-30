@@ -32,12 +32,13 @@ def safe(s):
 def row(i,speaker,source,en='',start='',end='',flags=None):
     marks=list(flags or [])
     if speaker=='UNKNOWN': marks.append('check speaker')
-    if not en: marks.append('translation pending')
+    if source and not en: marks.append('translation pending')
     if re.search(r'\d',source): marks.append('verify numbers')
     if re.search(r'[\u0980-\u09ff]',source) and re.search('[a-zA-Z]',source): marks.append('mixed script')
     return [f'T{i:05}',speaker,start,end,safe(source),safe(en),' | '.join(marks),'UNREVIEWED','']
 
 def translation_gate(text,flags,duration):
+    if '\ufffd' in text: return 'invalid decoding'
     if not re.search(r'[অ-হড়ঢ়য়]',text):
         return 'no Bangla letters detected'
     if 'uncertain speech' in flags or 'overlap or speaker transition' in flags or 'check word alignment' in flags or 'insufficient voice coverage' in flags:
@@ -50,7 +51,7 @@ def audio_rows(path,model,translate,speaker_dir=None,count=-1,threshold=.5):
     samples=decode_audio(str(path),sampling_rate=16000)
     from speakers import diarize,parts
     spans=diarize(samples,speaker_dir,count,threshold) if speaker_dir else None
-    segments,_=model.transcribe(samples,language='bn',task='transcribe',initial_prompt='বাংলা ভাষায় কথোপকথন।',word_timestamps=bool(speaker_dir),vad_filter=False,condition_on_previous_text=False)
+    segments,_=model.transcribe(samples,language='bn',task='transcribe',word_timestamps=bool(speaker_dir),vad_filter=False,condition_on_previous_text=False)
     i=0
     for seg in segments:
       for start,end,label,text,extra in parts(seg,spans):
@@ -81,7 +82,9 @@ def main():
     ap.add_argument('--diarize',type=Path,help='Folder with segment.onnx and voice.onnx')
     ap.add_argument('--speakers',type=int,help='Known number of voices, otherwise estimated')
     ap.add_argument('--threshold',type=float,default=.5,help='Clustering threshold for automatic count')
+    ap.add_argument('--timeline',action='store_true',help='Speaker intervals only, without speech recognition')
     a=ap.parse_args()
+    if a.timeline and (not a.diarize or a.english): ap.error('Timeline requires --diarize and excludes --english.')
     if a.speakers is not None and (a.speakers<1 or not a.diarize): ap.error('Use a positive speaker count with --diarize.')
     if not 0<a.threshold<1: ap.error('Threshold must be between 0 and 1.')
     if not a.input.is_file() or a.output.suffix.lower()!='.csv' or a.output.exists():
@@ -92,6 +95,11 @@ def main():
         if a.diarize: ap.error('Voice labels require audio.')
         if a.english: ap.error('Text translation requires a bilingual reviewer or approved language model. See SKILL.md.')
         rows=[row(i,s,t) for i,(s,t) in enumerate(turns(a.input.read_text(encoding='utf-8-sig')),1)]
+    elif a.timeline:
+        from faster_whisper.audio import decode_audio
+        from speakers import diarize
+        spans=diarize(decode_audio(str(a.input),sampling_rate=16000),a.diarize,a.speakers or -1,a.threshold)
+        rows=[row(i,label,'','',stamp(start),stamp(end),['speaker timeline only','verify voice']) for i,(start,end,label) in enumerate(spans,1)]
     else:
         if not a.model or not all((a.model/f).is_file() for f in ('model.bin','tokenizer.json','config.json')):
             ap.error('Supply a complete local multilingual model directory.')

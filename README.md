@@ -1,6 +1,6 @@
 # Bangla Interview · বাংলা সাক্ষাৎকার
 
-**Research preview 1.0.0** · [Download skill ZIP](https://raw.githubusercontent.com/toukir86/bangla-interview/v1.0.0/bangla-interview.zip) · [Local setup](references/local.md) · [Field guide](references/field-guide.md)
+**Research preview 1.0.1** · [Download skill ZIP](https://raw.githubusercontent.com/toukir86/bangla-interview/v1.0.1/bangla-interview.zip) · [Local setup](references/local.md) · [Field guide](references/field-guide.md)
 
 Prepare timestamped Bangla interview drafts, cluster recurring voices and review optional English translations. Built for qualitative researchers using Claude Code and Codex.
 
@@ -27,6 +27,10 @@ git clone https://github.com/toukir86/bangla-interview.git ~/.claude/skills/bang
 ```
 
 Start a fresh session. Use `$bangla-interview` in Codex or `/bangla-interview` in Claude Code. Text preparation uses Python 3.10+. For audio, install the dependencies and models in the [setup guide](references/local.md). The ZIP alone does not install a speech engine.
+
+## Speaker timeline
+
+Use `--timeline --diarize PATH_TO_VOICE_MODELS` to obtain speaker intervals independently of transcript quality. This mode leaves both text columns blank. [See commands](references/local.md).
 
 ## Private workflow
 
