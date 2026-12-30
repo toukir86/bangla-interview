@@ -10,18 +10,23 @@ No dependencies for UTF-8 text. Recognizes common Bangla and English speaker pre
 
 ## Audio preparation
 
-Set up dependencies and download a trusted multilingual faster-whisper model before handling any interview. The following commands require internet for setup only. Choose a larger multilingual model when local resources permit. Do not use English-only models.
+For offline research, install dependencies and download model files before working with confidential material. Respect each model's terms.
 
     python -m pip install faster-whisper==1.2.1 av==16.1.0 sherpa-onnx==2.0.4
-    python -c "from faster_whisper.utils import download_model; print(download_model('small', output_dir='D:/Models/whisper-small'))"
 
-Then disconnect if required by the project and run locally.
+Use the [Bengali regional Whisper Medium conversion](https://huggingface.co/IamSanjid/tugstugi_bengaliai-regional-asr_whisper-medium-ct2) in D:/Models/regional. For optional English drafts use [NLLB-200 distilled 600M int8](https://huggingface.co/JustFrederik/nllb-200-distilled-600M-ct2-int8) in D:/Models/nllb with tokenizer.json from [Meta](https://huggingface.co/facebook/nllb-200-distilled-600M). NLLB is for noncommercial research under CC BY-NC 4.0 and unsuitable for production. No weights are bundled.
 
-    python scripts/interview.py "D:/Private/I01.wav" "D:/Private/I01.csv" --model "D:/Models/whisper-small" --english
+    python scripts/interview.py input.wav draft.csv --model D:/Models/regional
+    python scripts/interview.py corrected.txt bilingual.csv --english --translation-model D:/Models/nllb
 
-Omit --english for Bangla only. English is generated directly from each audio slice, independently of the Bangla text. Boundaries can cut off words. Check both against the recording. Diarization is enabled by the additional option below. Speaker labels do not anonymize transcript content. For long recordings allow memory for decoded audio. The helper never replaces an existing file. CSV rows may contain sensitive information. Import as UTF-8 text in a local spreadsheet and keep numbers and timestamps as text. Formula-like text receives a protective apostrophe.
+On a configured Windows installation run these in PowerShell using private paths.
 
-## Speaker setup
+    & "$HOME/AppData/Local/BanglaInterview/run.ps1" input.wav draft.csv -Speakers 2
+    & "$HOME/AppData/Local/BanglaInterview/run.ps1" corrected.txt bilingual.csv -English
+
+For the second pass use one speaker-labelled paragraph per turn, such as P1 or P2 followed by a colon. Preserve the original CSV separately as the text pass generates fresh IDs without timestamps. Audio also accepts -English to translate directly from the draft transcript. Compare both columns with the recording. Speech detection can miss turns. Intervals over nine seconds are split and may cut words. Keep all CSVs private.
+
+## Speaker labels
 
 Download the two model files linked by the [sherpa-onnx example](https://github.com/k2-fsa/sherpa-onnx/blob/master/python-api-examples/offline-speaker-diarization.py) before working offline. Respect each model's own terms. Use a separate local folder such as D:/Models/voices.
 
@@ -29,7 +34,7 @@ Download the two model files linked by the [sherpa-onnx example](https://github.
 2. Save [speaker embeddings](https://github.com/k2-fsa/sherpa-onnx/releases/download/speaker-recongition-models/3dspeaker_speech_eres2net_base_sv_zh-cn_3dspeaker_16k.onnx) as voice.onnx.
 3. Run the complete command below with a new output filename.
 
-    python scripts/interview.py "D:/Private/I01.wav" "D:/Private/review.csv" --model "D:/Models/whisper-small" --diarize "D:/Models/voices" --english
+    python scripts/interview.py "D:/Private/I01.wav" "D:/Private/review.csv" --model "D:/Models/regional" --diarize "D:/Models/voices" --english --translation-model D:/Models/nllb
 
 The engine estimates the number of voices. Add --speakers 2 only for a known two-person interview. Labels restart for each file. Review any UNKNOWN, short fragments and shifts in speaker. The engine may miss overlap, combine speakers or split one voice into several. It cannot separate simultaneous speech into individual audio tracks. Do not link voices across interviews.
 
@@ -39,7 +44,7 @@ On Windows with the optional local launcher installed, run the following in Powe
 
 Models and Python dependencies are separate from the shareable archive.
 
-The Windows launcher uses -English to request experimental audio translation and -Speakers 2 for two known speakers. English is withheld on missing Bangla letters, short clips and certain low confidence or ambiguous segments. These checks do not catch every hallucination. Always compare both columns with the audio. Never treat automatic output as a verified quotation.
+The Windows launcher uses -English to request experimental text translation and -Speakers 2 for two known speakers. English is withheld on missing Bangla letters, short clips and certain low confidence or ambiguous segments. These checks do not catch every hallucination. Always compare both columns with the audio. Never treat automatic output as a verified quotation.
 
 ## Voice timeline only
 

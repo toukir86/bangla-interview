@@ -8,7 +8,7 @@ from interview import turns, safe, stamp, translation_gate
 assert translation_gate('Ami',[],4)
 assert translation_gate('আজ',['uncertain speech'],3)
 assert not translation_gate('কাল যাব',[],2)
-paths=["SKILL.md","agents/openai.yaml","scripts/interview.py","scripts/speakers.py","references/local.md","references/field-guide.md","LICENSE.md"]
+paths=["scripts/asr_bn.py","scripts/translate_bn.py","SKILL.md","agents/openai.yaml","scripts/interview.py","scripts/speakers.py","references/local.md","references/field-guide.md","LICENSE.md"]
 words=[Obj(start=i,end=i+1,word=w) for i,w in enumerate(['আজ',' না',' কাল',' হ্যাঁ'])]
 seg=Obj(words=words,start=0,end=4,text='আজ না কাল হ্যাঁ')
 out=list(parts(seg,[(0,1.6,'SPK01'),(1.5,3,'SPK02')]))

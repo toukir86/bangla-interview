@@ -46,31 +46,23 @@ def translation_gate(text,flags,duration):
     if duration<1: return 'short fragment'
     return ''
 
-def audio_rows(path,model,translate,speaker_dir=None,count=-1,threshold=.5):
+def audio_rows(path,model,translator,speaker_dir=None,count=-1,threshold=.5):
     from faster_whisper.audio import decode_audio
+    from speakers import diarize
+    from asr_bn import recognize
     samples=decode_audio(str(path),sampling_rate=16000)
-    from speakers import diarize,parts
-    spans=diarize(samples,speaker_dir,count,threshold) if speaker_dir else None
-    segments,_=model.transcribe(samples,language='bn',task='transcribe',word_timestamps=bool(speaker_dir),vad_filter=False,condition_on_previous_text=False)
-    i=0
-    for seg in segments:
-      for start,end,label,text,extra in parts(seg,spans):
-        i+=1
-        flags=extra+['verify audio','check segment boundaries']
-        if seg.avg_logprob < -1 or seg.no_speech_prob > .55: flags.append('uncertain speech')
+    if speaker_dir:
+        spans=list(diarize(samples,speaker_dir,count,threshold))
+    else:
+        from faster_whisper.vad import get_speech_timestamps
+        spans=[(v['start']/16000,v['end']/16000,'UNKNOWN') for v in get_speech_timestamps(samples)]
+    for i,(start,end,label,text,flags) in enumerate(recognize(samples,model,spans),1):
         en=''
         reason=translation_gate(text,flags,end-start)
         if reason: flags.append(reason)
-        if translate and not reason:
-            clip=samples[int(start*16000):int(end*16000)]
-            if len(clip):
-                translated,_=model.transcribe(clip,language='bn',task='translate',condition_on_previous_text=False)
-                results=list(translated)
-                if any(a.avg_logprob < -1 or a.no_speech_prob > .55 for a in results):
-                    flags.append('uncertain translation withheld')
-                else:
-                    en=' '.join(a.text.strip() for a in results)
-            flags.append('independent audio translation')
+        elif translator:
+            en,why=translator.translate(text)
+            flags.append(why)
         yield row(i,label,text,en,stamp(start),stamp(end),flags)
 
 def main():
@@ -78,12 +70,19 @@ def main():
     ap.add_argument('input',type=Path)
     ap.add_argument('output',type=Path)
     ap.add_argument('--model',type=Path,help='Local multilingual faster-whisper directory')
-    ap.add_argument('--english',action='store_true',help='Also translate audio segments to English')
+    ap.add_argument('--english',action='store_true',help='Translate Bengali drafts to English')
     ap.add_argument('--diarize',type=Path,help='Folder with segment.onnx and voice.onnx')
     ap.add_argument('--speakers',type=int,help='Known number of voices, otherwise estimated')
     ap.add_argument('--threshold',type=float,default=.5,help='Clustering threshold for automatic count')
     ap.add_argument('--timeline',action='store_true',help='Speaker intervals only, without speech recognition')
+    ap.add_argument('--translation-model',type=Path,help='Local NLLB directory for noncommercial research')
     a=ap.parse_args()
+    translator=None
+    if a.english:
+        if not a.translation_model or not (a.translation_model/'model.bin').is_file():
+            ap.error('Supply --translation-model for offline English drafts.')
+        from translate_bn import Translator
+        translator=Translator(a.translation_model.resolve())
     if a.timeline and (not a.diarize or a.english): ap.error('Timeline requires --diarize and excludes --english.')
     if a.speakers is not None and (a.speakers<1 or not a.diarize): ap.error('Use a positive speaker count with --diarize.')
     if not 0<a.threshold<1: ap.error('Threshold must be between 0 and 1.')
@@ -93,8 +92,10 @@ def main():
         ap.error('Keep research material outside the skill directory.')
     if a.input.suffix.lower() in ('.md','.txt'):
         if a.diarize: ap.error('Voice labels require audio.')
-        if a.english: ap.error('Text translation requires a bilingual reviewer or approved language model. See SKILL.md.')
-        rows=[row(i,s,t) for i,(s,t) in enumerate(turns(a.input.read_text(encoding='utf-8-sig')),1)]
+        rows=[]
+        for i,(speaker,text) in enumerate(turns(a.input.read_text(encoding='utf-8-sig')),1):
+            en,flag=translator.translate(text) if translator else ('','')
+            rows.append(row(i,speaker,text,en,flags=[flag] if flag else []))
     elif a.timeline:
         from faster_whisper.audio import decode_audio
         from speakers import diarize
@@ -104,8 +105,8 @@ def main():
         if not a.model or not all((a.model/f).is_file() for f in ('model.bin','tokenizer.json','config.json')):
             ap.error('Supply a complete local multilingual model directory.')
         from faster_whisper import WhisperModel
-        model=WhisperModel(str(a.model.resolve()),device='cpu',compute_type='int8',local_files_only=True)
-        rows=list(audio_rows(a.input,model,a.english,a.diarize,a.speakers or -1,a.threshold))
+        model=WhisperModel(str(a.model.resolve()),device='cpu',cpu_threads=4,compute_type='int8',local_files_only=True)
+        rows=list(audio_rows(a.input,model,translator,a.diarize,a.speakers or -1,a.threshold))
     if not rows: ap.error('No segments found. No CSV created.')
     with a.output.open('x',encoding='utf-8-sig',newline='') as f:
         w=csv.writer(f)

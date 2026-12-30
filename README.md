@@ -1,10 +1,16 @@
 # Bangla Interview · বাংলা সাক্ষাৎকার
 
-**Research preview 1.0.1** · [Download skill ZIP](https://raw.githubusercontent.com/toukir86/bangla-interview/v1.0.1/bangla-interview.zip) · [Local setup](references/local.md) · [Field guide](references/field-guide.md)
+**Research preview 1.1.0** · [Download skill ZIP](https://raw.githubusercontent.com/toukir86/bangla-interview/v1.1.0/bangla-interview.zip) · [Local setup](references/local.md) · [Field guide](references/field-guide.md)
 
 Prepare timestamped Bangla interview drafts, cluster recurring voices and review optional English translations. Built for qualitative researchers using Claude Code and Codex.
 
 > **Treat every row as unverified.** Tests with synthetic Bengali voices showed that Whisper can invent unrelated sentences or transliterate speech incorrectly. Review every turn against the original recording with a bilingual researcher. Avoid automated coding or quoting from unchecked drafts.
+
+## Changes in 1.1.0
+
+Use Bengali regional Whisper Medium for Bangla. Review the transcript before translating it locally with Meta NLLB-200 distilled 600M. The English pass now accepts corrected speaker-labelled text. For audio, add both `--english` and `--translation-model PATH_TO_NLLB`. NLLB is for noncommercial research only. See [model sources and installation](references/local.md).
+
+On 12 fictional turns, character error fell from 99.2% to 17.4%. Word error remained 43.8%. Review every turn before quoting. [Read the comparison and limitations](BENCHMARK.md).
 
 ## Fictional interview · illustrative review target
 
@@ -38,11 +44,11 @@ Run the Python helper outside cloud chat for restricted data. Use project-approv
 
 ## Validation and contributions
 
-Run `python check.py` for offline checks on fictional speech boundaries, missing labels, translation safeguards, Bengali text, timestamps and ZIP integrity. These tests do not measure transcription accuracy. Report bugs using invented examples only. For package changes run `python check.py --build` and review the seven files in the ZIP.
+Run `python check.py` for offline checks on fictional speech boundaries, missing labels, translation safeguards, Bengali text, timestamps and ZIP integrity. These tests do not measure transcription accuracy. Report bugs using invented examples only. For package changes run `python check.py --build` and review the nine files in the ZIP.
 
-## Citation
+## Citation (all-versions DOI)
 
-Noor, S. T. A. (2026). *Bangla Interview: Speaker diarization and bilingual drafts for qualitative research* (Version 1.0.1) [Computer software]. Zenodo. [https://doi.org/10.5281/zenodo.25787518](https://doi.org/10.5281/zenodo.25787518)
+Noor, S. T. A. (2026). *Bangla Interview: Speaker diarization and bilingual drafts for qualitative research* (Version 1.1.0) [Computer software]. Zenodo. [https://doi.org/10.5281/zenodo.25787517](https://doi.org/10.5281/zenodo.25787517)
 
 ## Credits
 
