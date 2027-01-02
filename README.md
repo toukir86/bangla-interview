@@ -1,10 +1,16 @@
 # Bangla Interview · বাংলা সাক্ষাৎকার
 
-**Research preview 1.1.0** · [Download skill ZIP](https://raw.githubusercontent.com/toukir86/bangla-interview/v1.1.0/bangla-interview.zip) · [Local setup](references/local.md) · [Field guide](references/field-guide.md)
+**Research preview 1.2.0** · [Download skill ZIP](https://raw.githubusercontent.com/toukir86/bangla-interview/v1.2.0/bangla-interview.zip) · [Local setup](references/local.md) · [Field guide](references/field-guide.md)
 
 Prepare timestamped Bangla interview drafts, cluster recurring voices and review optional English translations. Built for qualitative researchers using Claude Code and Codex.
 
 > **Treat every row as unverified.** Tests with synthetic Bengali voices showed that Whisper can invent unrelated sentences or transliterate speech incorrectly. Review every turn against the original recording with a bilingual researcher. Avoid automated coding or quoting from unchecked drafts.
+
+## New in 1.2.0 · Compare two Bangla readings
+
+Run an independent local [TinyASR](https://github.com/dkaraush/tinyasr) pass alongside regional Whisper. The optional extra column shows exactly what the second model heard. Flags call out different wording and empty results. Listen to the corresponding audio before choosing either reading. English drafts use Whisper alone. To translate a correction, run the text pass on the reviewed transcript.
+
+[Regional wording test](REGIONAL.md) covers 24 invented turns across six settings. One synthetic voice reads all scripts. No native accent validation is implied. [Setup and commands](references/local.md) cover the separate Node.js runtime and Bengali assets.
 
 ## Changes in 1.1.0
 
@@ -19,7 +25,7 @@ On 12 fictional turns, character error fell from 99.2% to 17.4%. Word error rema
 | SPK01 | ছুটির দিনে কী করেন? | What do you do on your days off? |
 | SPK02 | কাগজের ফুল বানাই। | I make paper flowers. |
 | SPK01 | কার কাছে শিখেছেন? | Who taught you? |
-| SPK02 | আমার বড় বোন। | My older sister. |
+| SPK02 | আমার বড় বোন। | My elder sister. |
 
 These are hand-written examples. No participant data is distributed. Labels apply within one recording. They cannot tell you who someone is. Gaps, unclear transitions or detected overlapping voices can produce UNKNOWN. Review missed speech and speaker switches manually.
 
@@ -44,11 +50,11 @@ Run the Python helper outside cloud chat for restricted data. Use project-approv
 
 ## Validation and contributions
 
-Run `python check.py` for offline checks on fictional speech boundaries, missing labels, translation safeguards, Bengali text, timestamps and ZIP integrity. These tests do not measure transcription accuracy. Report bugs using invented examples only. For package changes run `python check.py --build` and review the nine files in the ZIP.
+Run `python check.py` for offline checks on fictional speech boundaries, missing labels, translation safeguards, Bengali text, timestamps and ZIP integrity. These tests do not measure transcription accuracy. Report bugs using invented examples only. For package changes run `python check.py --build` and review the twelve files in the ZIP.
 
 ## Citation (all-versions DOI)
 
-Noor, S. T. A. (2026). *Bangla Interview: Speaker diarization and bilingual drafts for qualitative research* (Version 1.1.0) [Computer software]. Zenodo. [https://doi.org/10.5281/zenodo.25787517](https://doi.org/10.5281/zenodo.25787517)
+Noor, S. T. A. (2027). *Bangla Interview: Speaker diarization and bilingual drafts for qualitative research* (Version 1.2.0) [Computer software]. Zenodo. [https://doi.org/10.5281/zenodo.25787517](https://doi.org/10.5281/zenodo.25787517)
 
 ## Credits
 

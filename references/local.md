@@ -51,3 +51,18 @@ The Windows launcher uses -English to request experimental text translation and 
     python scripts/interview.py "D:/Private/I01.wav" "D:/Private/timeline.csv" --diarize "D:/Models/voices" --timeline
 
 This mode skips Whisper inference. Use -Timeline on the configured Windows launcher. Empty text columns are intentional. The same speaker can have several intervals. Simultaneous speakers may have overlapping timestamps.
+
+
+## Optional Bengali cross-check
+
+Add -CrossCheck to the configured Windows launcher if available or --tiny-check PATH to audio transcription. Requires Node.js on PATH and a separate folder containing web/tinyasr.wasm, models/bn.tzf.gz and models/silero_vad.onnx.gz saved by basename from [TinyASR](https://github.com/dkaraush/tinyasr/tree/82df8aaa266baacd80f54f80459028dd24e55b31) by dkaraush (Apache 2.0). Keep the compressed files intact. No runtime or weights are in the ZIP.
+
+From the project root with local model paths, run
+
+    python scripts/interview.py input.wav review.csv --model D:/Models/regional --diarize D:/Models/voices --tiny-check D:/Models/tinybn
+
+Check that D:/Models/tinybn contains bn.tzf.gz, silero_vad.onnx.gz and tinyasr.wasm. Node.js must be on PATH. Review [the synthetic comparison](../REGIONAL.md) before using this option. The extra column appears only with this switch.
+
+Both engines use identical speaker intervals. TinyASR runs locally with beam 4. The extra tinyasr_bn column is for review only. Comparison ignores punctuation, case and extra whitespace. Verify even matching results. It cannot recover missed speaker intervals. Correct the primary transcript before translating. Omit the switch for standard operation.
+
+In 12 fictional clips TinyASR returned eight transcripts. Overall word error was 54.2% versus regional Whisper at 43.8%. It did better on two topics but missed every paper flower turn. These synthetic examples cannot establish field accuracy.

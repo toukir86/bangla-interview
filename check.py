@@ -8,7 +8,11 @@ from interview import turns, safe, stamp, translation_gate
 assert translation_gate('Ami',[],4)
 assert translation_gate('আজ',['uncertain speech'],3)
 assert not translation_gate('কাল যাব',[],2)
-paths=["scripts/asr_bn.py","scripts/translate_bn.py","SKILL.md","agents/openai.yaml","scripts/interview.py","scripts/speakers.py","references/local.md","references/field-guide.md","LICENSE.md"]
+from tiny_bn import compare
+assert 'matches' in compare('আমি আসি।','আমি আসি')
+assert 'disagreement' in compare('আমি আসি','আমি আসি না')
+assert 'silent' in compare('আমি আসি','')
+paths=["REGIONAL.md","scripts/tiny.cjs","scripts/tiny_bn.py","scripts/asr_bn.py","scripts/translate_bn.py","SKILL.md","agents/openai.yaml","scripts/interview.py","scripts/speakers.py","references/local.md","references/field-guide.md","LICENSE.md"]
 words=[Obj(start=i,end=i+1,word=w) for i,w in enumerate(['আজ',' না',' কাল',' হ্যাঁ'])]
 seg=Obj(words=words,start=0,end=4,text='আজ না কাল হ্যাঁ')
 out=list(parts(seg,[(0,1.6,'SPK01'),(1.5,3,'SPK02')]))
@@ -17,6 +21,14 @@ assert ' '.join(x[3] for x in out)==seg.text
 assert list(parts(seg,[]))[0][2]=='UNKNOWN'
 assert list(turns('প্রশ্ন: কবে?\nP2: কাল।'))==[('প্রশ্ন','কবে?'),('P2','কাল।')]
 assert safe('=3+4').startswith("'") and stamp(62.25)=='00:01:02.250'
+import json
+from score import table
+data=json.loads((root/'fictional.json').read_text(encoding='utf8'))
+report=(root/'REGIONAL.md').read_text(encoding='utf8')
+for name,values in table(data):
+    assert '| '+name+' | '+' | '.join(map(str,values))+' |' in report
+assert len({row['audio_sha256'] for row in data})==24
+print('Regional table and clip identifiers verified')
 files={'bangla-interview/'+k:(root/k).read_bytes().replace(b'\r\n',b'\n') for k in paths}
 archive=root/'bangla-interview.zip'
 if '--build' in sys.argv:

@@ -1,0 +1,194 @@
+[
+  {
+    "setting": "Sylhet",
+    "turn": 1,
+    "script": "আফনে কই যাইরা?",
+    "whisper": "আফনি কই যারা",
+    "tiny": "আফমি কইট জায়া",
+    "audio_sha256": "eaed7d181cf05b94896cca57aed241582aed5759b786e6767ca5cacc648549aa"
+  },
+  {
+    "setting": "Sylhet",
+    "turn": 2,
+    "script": "আমি বাজারও যাইরাম।",
+    "whisper": "আমি বাজারো যাই রামু",
+    "tiny": "আমি বাজারও যাই রামু।",
+    "audio_sha256": "58d379141016c86df9e162ec55aa0448a69b293e8ce23afbde6a412b04a42eea"
+  },
+  {
+    "setting": "Sylhet",
+    "turn": 3,
+    "script": "আইজ কিতা কিনবা?",
+    "whisper": "তাইজ কিতা, কিনো বাউ",
+    "tiny": "তাইজ কিতা কি নো বাউ।",
+    "audio_sha256": "ae7944bf4371e0db9cd172742efe995f3b063d3811ed6bbb5e759fc181258d36"
+  },
+  {
+    "setting": "Sylhet",
+    "turn": 4,
+    "script": "দুইটা খাতা কিনমু আর কলম লাগব না।",
+    "whisper": "দুইটা খাতা কিনমু আর কোলম লাবুম নাম",
+    "tiny": "দুইটা খাতা কিন্মু আর কলম লাবব নাম।",
+    "audio_sha256": "ce2a633fee54d8ffd8d6004625e542c0fba1eed604dee0398763b6b0706f7530"
+  },
+  {
+    "setting": "Chattogram",
+    "turn": 1,
+    "script": "অঁনে কডে যাইয়েন?",
+    "whisper": "কোনে কোটি যাই যেন",
+    "tiny": "কনে কোডে যাইজেন।",
+    "audio_sha256": "76b379d1e76aeb647aca30050b40c5820ab5a7ff8aa731ee087fe4fae48935e2"
+  },
+  {
+    "setting": "Chattogram",
+    "turn": 2,
+    "script": "আঁই বাজারত গিয়ুম।",
+    "whisper": "আই বাজারত গিয়্যি সুমুম",
+    "tiny": "আই বাজারত গির্জুমুম।",
+    "audio_sha256": "24c99a59d79fea65b95488de6d8af9e11dec69d55d23e0ffb3297edec49abed6"
+  },
+  {
+    "setting": "Chattogram",
+    "turn": 3,
+    "script": "অঁনার লগে কে আছিল?",
+    "whisper": "অনার লগে কে আছিলো?",
+    "tiny": "অনার লগে কে আছিল।",
+    "audio_sha256": "d1089751fd41788bc0d4231ba16224a5d80ca270524132f230a29fc6e5cedd52"
+  },
+  {
+    "setting": "Chattogram",
+    "turn": 4,
+    "script": "আঁর বড় বইন আছিল আর কেউ ন আছিল।",
+    "whisper": "আর বড় বয়িন আছিলো আর কেউ ন আছিলো",
+    "tiny": "আর বড় বয়িন আছিল আর কেউ না আছিল।",
+    "audio_sha256": "095b58071eb8a169450d97d27899f2579f6bd3a970da3f0e1f87a68d189e60db"
+  },
+  {
+    "setting": "Noakhali",
+    "turn": 1,
+    "script": "আঁফনে হকাল বেলা কী করেন?",
+    "whisper": "আউ ফুনে হকাল বেলা কি করেন",
+    "tiny": "আফুনে সকাল বেলা কি করেন।",
+    "audio_sha256": "476bbf8f69cd5882d26894ac6646996d6681a2c44ddc59abe2b98c0055fd5a1a"
+  },
+  {
+    "setting": "Noakhali",
+    "turn": 2,
+    "script": "আঁই হকালে হাঁটতে যাই।",
+    "whisper": "আঁই হকালে হাঁটতে যাই",
+    "tiny": "আয় সকালে হাঁটতে যাই।",
+    "audio_sha256": "41048adc99d58d49da675a2e6898aed577f0c5ebb5a58d1807143386da986996"
+  },
+  {
+    "setting": "Noakhali",
+    "turn": 3,
+    "script": "হপ্তায় কয় দিন যান?",
+    "whisper": "খপতা-খাট কউরে দিন জানু",
+    "tiny": "হপ টাকার কৌর দিন যায়।",
+    "audio_sha256": "79e4e8f2821dd26b1cb22d85c973b8801bef61f5d22b6283fc3788904a8349ed"
+  },
+  {
+    "setting": "Noakhali",
+    "turn": 4,
+    "script": "তিন দিন যাই আর বৃষ্টি অইলে যাই না।",
+    "whisper": "তিন দিন যাই আর বৃষ্টি অয়লে যাই নান",
+    "tiny": "তিন দিন যায় আর বৃষ্টি অয়েলে যাই নান।",
+    "audio_sha256": "8e24471c8c977907779878f18388d63839d12ce8c9e175eabcf644e0225f5f14"
+  },
+  {
+    "setting": "Barishal",
+    "turn": 1,
+    "script": "কাল কই গেছিলেন মোরা জানতে চাই।",
+    "whisper": "কাল কই গেছিলেন মোরা জানতে চাই ইন",
+    "tiny": "কাল কই গেছিলেন মোরা জানতে চাইনি।",
+    "audio_sha256": "2a22835b8285d9fa63c32b47486b29894990d04143e3870e8ab5c7c13495bf1d"
+  },
+  {
+    "setting": "Barishal",
+    "turn": 2,
+    "script": "মুই নদীর পাড়ে গেছিলাম।",
+    "whisper": "ওই নদীর পাড়ে গেছলাম ও",
+    "tiny": "ওই নদীর পাড়ে গেছিলামও।",
+    "audio_sha256": "64fea2943de1de7ad59a127b1424134e7de1da3d04544e728677be8c80bd95de"
+  },
+  {
+    "setting": "Barishal",
+    "turn": 3,
+    "script": "লগে কাউরে লইছিলেন?",
+    "whisper": "র হে কাউরে লইছে এনু",
+    "tiny": "রহে কাওড়ে লুঝিয়েন।",
+    "audio_sha256": "e2caaa49abdc03d14e01e8bb267b4ba23800e42807d20fcdf5e4924c2de7539a"
+  },
+  {
+    "setting": "Barishal",
+    "turn": 4,
+    "script": "মোর ছোট ভাই আছিল আর কেউ আছিল না।",
+    "whisper": "মোর ছোট ভাই আছিলো আর কেউ পাচ্ছিলো না",
+    "tiny": "মোট ছোট ভাইয়া ছিল আর কে উপা ছিল না।",
+    "audio_sha256": "cd8074f6cee6ea946e98225148ae7e3347b05944e80352964d798e57c30fd001"
+  },
+  {
+    "setting": "Rangpur",
+    "turn": 1,
+    "script": "তোমরা কায় কায় খেলতে যাও?",
+    "whisper": "তোমরা কার কার খেলতে যাও",
+    "tiny": "তোমরা কার কার খেলতে যাও।",
+    "audio_sha256": "2d05e74c26fae802a5cc4b96c06c58655f6d9f32325fd35d9a53d83a86bd099f"
+  },
+  {
+    "setting": "Rangpur",
+    "turn": 2,
+    "script": "মুই আর মোর বন্ধু যাই।",
+    "whisper": "মুই আর মোর বন্ধু যাই।",
+    "tiny": "মুই আর মুর বন্ধু যাই।",
+    "audio_sha256": "101ceaeba5f83f12598b936e85102b63f162f87926e6907208f50ff4432b7a58"
+  },
+  {
+    "setting": "Rangpur",
+    "turn": 3,
+    "script": "তোমরা কয় বেলা খেলো?",
+    "whisper": "তোমরা কও বেলা খেলুন",
+    "tiny": "তোমরা কও বেলা খেলো।",
+    "audio_sha256": "98d4994c165dfe155dd9b078b0e0700ef10eb2c31a53c01f8fe127a4b1cbb305"
+  },
+  {
+    "setting": "Rangpur",
+    "turn": 4,
+    "script": "হামরা এক বেলা খেলি দুই বেলা না।",
+    "whisper": "হামরা এক বেলা খেলি, দুই বেলা নান",
+    "tiny": "আমরা এক বেলা খেলি দুই বেলা নন।",
+    "audio_sha256": "a9e6709299cc32b8daa05cc6bbbeea9a2e5c051dd073923e3cb82a2de20daecd"
+  },
+  {
+    "setting": "Dhaka",
+    "turn": 1,
+    "script": "আপনে এই কাম কবে থেইকা করেন?",
+    "whisper": "আপনি এই কাম কবে থেইকা করেন?",
+    "tiny": "আপনি এই কাম কবে থেকে করেন।",
+    "audio_sha256": "3d44f3d51626dd9a7aec03edef65212623af7a1912b8a141db4cf494a5b4f2af"
+  },
+  {
+    "setting": "Dhaka",
+    "turn": 2,
+    "script": "আমি দুই বছর ধইরা এই কাম করি।",
+    "whisper": "আমি দুই বছর ধইরা এই কাম করিন",
+    "tiny": "আমি দুই বছর ধইরা এই কাম করিনি।",
+    "audio_sha256": "42944ed6628b1821bc860bcc82a5013f49b5cfe800f45730300b3fa13c056147"
+  },
+  {
+    "setting": "Dhaka",
+    "turn": 3,
+    "script": "কার কাছে শিখছেন এইডা?",
+    "whisper": "কার কাছে শিখছেন এই রাগ",
+    "tiny": "কার কাছে শিখছেন এই রাগ।",
+    "audio_sha256": "c6816f7d52c53347c190ea1bb63fc772cde39891a34dd0d1ab0fb8f93306f31a"
+  },
+  {
+    "setting": "Dhaka",
+    "turn": 4,
+    "script": "আমার বড় বইনের কাছে শিখছি।",
+    "whisper": "আমার বড় বোইনের আছে সিচিন",
+    "tiny": "আমার বড় বইনের আছে সি ছিন।",
+    "audio_sha256": "3e575017b832469912b0899546f1b83e2c1556e47cef1bd0ee83739ab2e8565f"
+  }
+]

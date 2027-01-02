@@ -46,7 +46,7 @@ def translation_gate(text,flags,duration):
     if duration<1: return 'short fragment'
     return ''
 
-def audio_rows(path,model,translator,speaker_dir=None,count=-1,threshold=.5):
+def audio_rows(path,model,translator,speaker_dir=None,count=-1,threshold=.5,tiny=None):
     from faster_whisper.audio import decode_audio
     from speakers import diarize
     from asr_bn import recognize
@@ -56,6 +56,12 @@ def audio_rows(path,model,translator,speaker_dir=None,count=-1,threshold=.5):
     else:
         from faster_whisper.vad import get_speech_timestamps
         spans=[(v['start']/16000,v['end']/16000,'UNKNOWN') for v in get_speech_timestamps(samples)]
+    if tiny:
+        import numpy as np
+        from tiny_bn import tiny_texts,compare
+        from asr_bn import intervals
+        clips=(np.pad(samples[int(a*16000):int(b*16000)],(3200,6000)) for a,b,_,_ in intervals(spans))
+        alternatives=iter(list(tiny_texts(clips,tiny)))
     for i,(start,end,label,text,flags) in enumerate(recognize(samples,model,spans),1):
         en=''
         reason=translation_gate(text,flags,end-start)
@@ -63,7 +69,12 @@ def audio_rows(path,model,translator,speaker_dir=None,count=-1,threshold=.5):
         elif translator:
             en,why=translator.translate(text)
             flags.append(why)
-        yield row(i,label,text,en,stamp(start),stamp(end),flags)
+        extra=[]
+        if tiny:
+            alt=next(alternatives)
+            flags.append(compare(text,alt))
+            extra=[safe(alt)]
+        yield row(i,label,text,en,stamp(start),stamp(end),flags)+extra
 
 def main():
     ap=argparse.ArgumentParser(description=__doc__)
@@ -76,7 +87,10 @@ def main():
     ap.add_argument('--threshold',type=float,default=.5,help='Clustering threshold for automatic count')
     ap.add_argument('--timeline',action='store_true',help='Speaker intervals only, without speech recognition')
     ap.add_argument('--translation-model',type=Path,help='Local NLLB directory for noncommercial research')
+    ap.add_argument('--tiny-check',type=Path,help='Offline TinyASR Bengali model folder for a second reading')
     a=ap.parse_args()
+    if a.tiny_check and (a.timeline or a.input.suffix.lower() in ('.txt','.md')):
+        ap.error('TinyASR comparison requires speech transcription.')
     translator=None
     if a.english:
         if not a.translation_model or not (a.translation_model/'model.bin').is_file():
@@ -106,11 +120,11 @@ def main():
             ap.error('Supply a complete local multilingual model directory.')
         from faster_whisper import WhisperModel
         model=WhisperModel(str(a.model.resolve()),device='cpu',cpu_threads=4,compute_type='int8',local_files_only=True)
-        rows=list(audio_rows(a.input,model,translator,a.diarize,a.speakers or -1,a.threshold))
+        rows=list(audio_rows(a.input,model,translator,a.diarize,a.speakers or -1,a.threshold,a.tiny_check))
     if not rows: ap.error('No segments found. No CSV created.')
     with a.output.open('x',encoding='utf-8-sig',newline='') as f:
         w=csv.writer(f)
-        w.writerow(fields)
+        w.writerow(fields+(['tinyasr_bn'] if a.tiny_check else []))
         w.writerows(rows)
     print(len(rows),'draft rows. Review locally before use.')
 if __name__=='__main__':

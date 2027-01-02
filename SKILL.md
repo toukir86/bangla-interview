@@ -22,3 +22,6 @@ For every turn check negation, hedging, reported speech, relationships, quantiti
 If asked for a shareable copy, replace direct and indirect identifiers consistently in both languages, including rare events and unusual combinations. Keep any re-identification key separate and private. Review quotes for recognizability. Report counts and unresolved issues without quoting confidential speech in chat. De-identification alone does not authorize publication.
 
 For speaker identification alone, use --timeline with --diarize or -Timeline on the configured Windows launcher. This skips speech recognition and translation. Validate the intervals by listening before assigning roles.
+
+
+For a second offline reading of Bangla audio, offer -CrossCheck on the configured Windows launcher. Keep Whisper as source. Compare tinyasr_bn to source, replay disagreements and silent turns before translating or quoting. Do not merge guesses. Matching words can still be wrong. English drafts use the primary transcript only.
